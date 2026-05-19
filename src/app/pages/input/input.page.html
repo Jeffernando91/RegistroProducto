@@ -1,0 +1,107 @@
+<ion-header>
+
+  <ion-toolbar color="primary">
+
+    <ion-title>
+      Registro de Producto
+    </ion-title>
+
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form
+    #formulario="ngForm"
+    (ngSubmit)="onSubmit(formulario)">
+
+    <ion-list>
+
+      <!-- NOMBRE -->
+
+      <ion-item>
+
+        <ion-label position="stacked">
+          Nombre del Producto
+        </ion-label>
+
+        <ion-input
+          type="text"
+          name="nombre"
+          required
+          [(ngModel)]="producto.nombre">
+        </ion-input>
+
+      </ion-item>
+
+      <!-- PRECIO -->
+
+      <ion-item>
+
+        <ion-label position="stacked">
+          Precio
+        </ion-label>
+
+        <ion-input
+          type="number"
+          name="precio"
+          required
+          min="1"
+          [(ngModel)]="producto.precio">
+        </ion-input>
+
+      </ion-item>
+
+      <!-- STOCK -->
+
+      <ion-item>
+
+        <ion-label position="stacked">
+          Stock
+        </ion-label>
+
+        <ion-input
+          type="number"
+          name="stock"
+          required
+          step="1"
+          [(ngModel)]="producto.stock">
+        </ion-input>
+
+      </ion-item>
+
+      <!-- CODIGO -->
+
+      <ion-item>
+
+        <ion-label position="stacked">
+          Código del Producto
+        </ion-label>
+
+        <ion-input
+          type="text"
+          name="codigo"
+          required
+          minlength="8"
+          maxlength="8"
+          pattern="[A-Za-z0-9]{8}"
+          [(ngModel)]="producto.codigo">
+        </ion-input>
+
+      </ion-item>
+
+    </ion-list>
+
+    <ion-button
+      expand="block"
+      type="submit"
+      [disabled]="formulario.invalid">
+
+      Guardar
+
+    </ion-button>
+
+  </form>
+
+</ion-content>
